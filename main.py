@@ -1,7 +1,7 @@
 import asyncio
 import uuid
 from fastapi import FastAPI
-from legacy_client import build_report
+from building_report import build_report
 
 
 JOBS = {}
@@ -21,3 +21,8 @@ async def create_user_report(user_id: int):
     JOBS[job_id] = {"job_id": job_id, "status": status}
     asyncio.create_task(build_report(user_id, job_id, JOBS))
     return {"job_id": job_id, "status": status}
+
+
+@app.get("/ping")
+async def ping():
+    return {"message": "pong"}
